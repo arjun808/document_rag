@@ -5,6 +5,18 @@ class Settings(BaseSettings):
     app_name: str = "Chat with Docs"
     debug: bool = False
 
+    gemini_api_key: str = ""
+    embedding_model: str = "models/gemini-embedding-001"
+
+    pinecone_api_key: str = ""
+    pinecone_index: str = "chat-with-docs"
+    pinecone_cloud: str = "aws"
+    pinecone_region: str = "us-east-1"
+
+    chunk_size: int = 1500
+    chunk_overlap: int = 200
+    embed_batch_size: int = 20
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
