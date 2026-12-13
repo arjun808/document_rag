@@ -1,10 +1,14 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from app.schemas.chat import AnswerOut, QuestionIn
+from app.services.rag import answer_question
 
-router = APIRouter(prefix="/chat", tags=["chat","ksjdbf"])
+router = APIRouter(prefix="/chat", tags=["chat"])
 
 
 @router.post("/ask", response_model=AnswerOut)
 async def ask(payload: QuestionIn):
-    return AnswerOut(answer=f"You asked: {payload.question}")
+    try:
+        return await answer_question(payload.question, payload.doc_id, payload.top_k)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Retrieval failed: {exc}")

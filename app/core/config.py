@@ -7,6 +7,7 @@ class Settings(BaseSettings):
 
     gemini_api_key: str = ""
     embedding_model: str = "models/gemini-embedding-001"
+    llm_model: str = "gemini-3.5-flash-lite"
 
     pinecone_api_key: str = ""
     pinecone_index: str = "chat-with-docs"

@@ -22,7 +22,7 @@ def _add_with_retry(store, batch, attempts: int = 4) -> None:
 def ingest_pdf(path: Path, doc_id: str, filename: str) -> int:
     pages = PyPDFLoader(str(path)).load()
 
-    splitter = FixedSize(
+    splitter = RecursiveCharacterTextSplitter(
         chunk_size=settings.chunk_size,
         chunk_overlap=settings.chunk_overlap,
     )
