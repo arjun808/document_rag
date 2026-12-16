@@ -37,23 +37,12 @@ def _format_context(docs) -> str:
 
 
 async def answer_question(question: str, doc_id: str | None, top_k: int) -> AnswerOut:
-    print("ans start lets see where it is falling")
-    search_filter = {"doc_id": doc_id} if doc_id else None
+    from app.services.rag_graph import rag_graph
 
-    docs = await get_vector_store().asimilarity_search(
-        question, k=top_k, filter=search_filter
+    final_state = await rag_graph.ainvoke(
+        {"question": question, "doc_id": doc_id, "top_k": top_k}
     )
-    print(docs,"this is the docs")
-    if not docs:
-        return AnswerOut(answer="I could not find anything relevant in the documents.")
-
-    chain = PROMPT | get_llm()
-    print(chain,"this is the chain")
-    result = await chain.ainvoke(
-        {"context": _format_context(docs), "question": question}
-    )
-    print(result,"this is the result ")
-
+    docs = final_state.get("docs", [])
     sources = [
         Source(
             filename=d.metadata.get("filename", "unknown"),
@@ -62,5 +51,4 @@ async def answer_question(question: str, doc_id: str | None, top_k: int) -> Answ
         )
         for d in docs
     ]
-    print(sources,"this is the sources")
-    return AnswerOut(answer=result.text, sources=sources)
+    return AnswerOut(answer=final_state["answer"], sources=sources)
