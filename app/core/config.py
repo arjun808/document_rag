@@ -18,6 +18,11 @@ class Settings(BaseSettings):
     chunk_overlap: int = 200
     embed_batch_size: int = 20
 
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
+
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 

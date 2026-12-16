@@ -1,5 +1,5 @@
 from functools import lru_cache
-
+from app.services.vector_store import get_vector_store
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
@@ -16,17 +16,6 @@ PROMPT = ChatPromptTemplate.from_messages([
 ])
 
 
-@lru_cache
-def get_vector_store() -> PineconeVectorStore:
-    embeddings = GoogleGenerativeAIEmbeddings(
-        model=settings.embedding_model,  
-        google_api_key=settings.gemini_api_key,
-    )
-    return PineconeVectorStore(
-        index_name=settings.pinecone_index,
-        embedding=embeddings,
-        pinecone_api_key=settings.pinecone_api_key,
-    )
 
 
 @lru_cache
