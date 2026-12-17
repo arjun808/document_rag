@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     chunk_size: int = 1500
     chunk_overlap: int = 200
     embed_batch_size: int = 20
+    max_history_tokens: int = 2000
+    llm_temperature: float = 0.2
+    rerank_model: str = "bge-reranker-v2-m3"
+    rerank_fetch_multiplier: int = 3
 
     cors_origins: list[str] = [
         "http://localhost:5173",
